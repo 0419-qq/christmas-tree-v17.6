@@ -26,7 +26,7 @@
     animation:fadeUp 1.6s ease-out both .3s;
   }
   .copy .to{
-    font-size:clamp(13px,1.6vw,16px);letter-spacing:.32em;color:#ffd9a0;
+    font-size:clamp(13px,1.6vw,16px);letter-spacing:.32em;color:#a8d5ff;
     opacity:.9;margin-bottom:10px;text-transform:uppercase;
   }
   .copy h1{
@@ -34,9 +34,9 @@
     font-weight:400;
     font-size:clamp(38px,7.4vw,86px);
     line-height:1.1;
-    background:linear-gradient(180deg,#fff8e6 10%,#ffd88a 60%,#e8a54b 100%);
+    background:linear-gradient(180deg,#f4fcff 8%,#bfe2ff 55%,#5f9fe0 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 6px 26px rgba(255,186,88,.35));
+    filter:drop-shadow(0 6px 26px rgba(96,168,255,.38));
   }
   .copy .sub{
     margin-top:14px;font-size:clamp(13px,1.7vw,17px);letter-spacing:.46em;
@@ -55,13 +55,13 @@
     -webkit-appearance:none;appearance:none;cursor:pointer;
     padding:9px 15px;border-radius:999px;
     font-family:inherit;font-size:12.5px;letter-spacing:.12em;
-    color:#dfe7ff;background:rgba(255,255,255,.06);
+    color:#dbe9ff;background:rgba(255,255,255,.06);
     border:1px solid rgba(255,255,255,.16);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     transition:.25s ease;
   }
-  .ctrl button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,214,140,.5);color:#ffe6b8;}
-  .ctrl button.on{background:rgba(255,200,110,.18);border-color:rgba(255,210,130,.65);color:#ffdca6;}
+  .ctrl button:hover{background:rgba(255,255,255,.13);border-color:rgba(140,200,255,.55);color:#d3ebff;}
+  .ctrl button.on{background:rgba(120,190,255,.20);border-color:rgba(140,205,255,.65);color:#d6edff;}
   .wish{
     position:fixed;inset:0;z-index:9;display:none;
     align-items:center;justify-content:center;
@@ -74,20 +74,20 @@
     border:1px solid rgba(255,255,255,.12);
     box-shadow:0 30px 80px rgba(0,0,0,.6);
   }
-  .wish h2{font-size:19px;font-weight:600;letter-spacing:.1em;margin-bottom:6px;color:#ffe2b0;}
+  .wish h2{font-size:19px;font-weight:600;letter-spacing:.1em;margin-bottom:6px;color:#cfe7ff;}
   .wish p{font-size:13px;color:#9fb0d4;line-height:1.7;margin-bottom:18px;}
   .wish input{
     width:100%;padding:12px 14px;border-radius:12px;font-family:inherit;font-size:14px;
     color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);outline:none;
   }
-  .wish input:focus{border-color:rgba(255,205,120,.6);}
+  .wish input:focus{border-color:rgba(140,200,255,.65);}
   .wish .row{display:flex;gap:10px;margin-top:16px;}
   .wish .row button{
     flex:1;padding:11px 0;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13.5px;
     letter-spacing:.1em;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#dfe7ff;
   }
   .wish .row button.primary{
-    background:linear-gradient(180deg,#ffd88a,#e0a44c);color:#2a1a06;border-color:transparent;font-weight:600;
+    background:linear-gradient(180deg,#a9d8ff,#4d8fd6);color:#04162b;border-color:transparent;font-weight:600;
   }
   @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
   @media (max-width:520px){
@@ -166,10 +166,10 @@
 
       // 颜色：以圣诞绿为主，穿插金、红、白
       var r = Math.random(), hue;
-      if (r < 0.50)      hue = rand(95, 150);   // 绿
-      else if (r < 0.74) hue = rand(35, 48);     // 暖金
-      else if (r < 0.88) hue = rand(350, 362);   // 红
-      else               hue = rand(190, 215);   // 冷白蓝
+      if (r < 0.46)      hue = rand(196, 214);   // 冰蓝
+      else if (r < 0.74) hue = rand(214, 232);   // 深海蓝
+      else if (r < 0.90) hue = rand(180, 195);   // 青蓝
+      else               hue = rand(244, 262);   // 蓝紫
 
       treePts.push({
         ang: ang,
@@ -179,8 +179,8 @@
         tw: rand(0.6, 2.4),          // 闪烁频率
         ph: rand(0, Math.PI * 2),    // 闪烁相位
         hue: hue,
-        sat: hue > 80 && hue < 160 ? rand(55, 80) : rand(70, 95),
-        lig: rand(52, 68)
+        sat: rand(62, 92),
+        lig: rand(56, 74)
       });
     }
   }
@@ -263,8 +263,8 @@
     // 地面光晕
     var gy = cy + TREE.height * 0.5 * scaleBase;
     var gg = ctx.createRadialGradient(cx, gy, 0, cx, gy, TREE.baseRadius * 2.6 * scaleBase);
-    gg.addColorStop(0, 'rgba(90,140,110,.22)');
-    gg.addColorStop(0.5, 'rgba(40,80,90,.10)');
+    gg.addColorStop(0, 'rgba(80,140,215,.22)');
+    gg.addColorStop(0.5, 'rgba(50,95,165,.10)');
     gg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = gg;
     ctx.beginPath();
@@ -279,10 +279,10 @@
     var halfW = TREE.baseRadius * 1.02 * s;
 
     var g = ctx.createLinearGradient(cx - halfW, topY, cx + halfW, botY);
-    g.addColorStop(0, 'rgba(16,54,40,.62)');
-    g.addColorStop(.45, 'rgba(11,42,32,.52)');
-    g.addColorStop(.75, 'rgba(7,28,26,.42)');
-    g.addColorStop(1, 'rgba(3,12,16,.30)');
+    g.addColorStop(0, 'rgba(14,46,82,.62)');
+    g.addColorStop(.45, 'rgba(10,36,68,.52)');
+    g.addColorStop(.75, 'rgba(6,24,52,.42)');
+    g.addColorStop(1, 'rgba(3,12,30,.30)');
 
     ctx.save();
     ctx.beginPath();
@@ -300,8 +300,8 @@
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     var bg = ctx.createRadialGradient(cx, botY, 0, cx, botY, halfW * 1.15);
-    bg.addColorStop(0, 'rgba(84,168,128,.16)');
-    bg.addColorStop(1, 'rgba(84,168,128,0)');
+    bg.addColorStop(0, 'rgba(96,168,240,.18)');
+    bg.addColorStop(1, 'rgba(96,168,240,0)');
     ctx.fillStyle = bg;
     ctx.beginPath();
     ctx.ellipse(cx, botY, halfW * 1.15, halfW * 0.22, 0, 0, Math.PI * 2);
@@ -362,7 +362,7 @@
     ctx.globalCompositeOperation = 'lighter';
 
     // 光晕
-    glow(cx, topY, R * 3.4, 45, 92, 72, 0.34 * pulse);
+    glow(cx, topY, R * 3.4, 205, 85, 80, 0.34 * pulse);
 
     // 十字光芒
     ctx.translate(cx, topY);
@@ -370,8 +370,8 @@
     for (var k = 0; k < 4; k++){
       ctx.rotate(Math.PI / 2);
       var lg = ctx.createLinearGradient(0, 0, R * 3.2, 0);
-      lg.addColorStop(0, 'rgba(255,232,170,' + (0.55 * pulse) + ')');
-      lg.addColorStop(1, 'rgba(255,200,110,0)');
+      lg.addColorStop(0, 'rgba(216,240,255,' + (0.55 * pulse) + ')');
+      lg.addColorStop(1, 'rgba(140,200,255,0)');
       ctx.fillStyle = lg;
       ctx.beginPath();
       ctx.moveTo(0, -R * 0.10);
@@ -387,9 +387,9 @@
     ctx.translate(cx, topY);
     ctx.globalCompositeOperation = 'lighter';
     var star = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
-    star.addColorStop(0, 'rgba(255,255,238,' + (0.98 * pulse) + ')');
-    star.addColorStop(0.45, 'rgba(255,214,120,' + (0.92 * pulse) + ')');
-    star.addColorStop(1, 'rgba(226,150,52,' + (0.55 * pulse) + ')');
+    star.addColorStop(0, 'rgba(245,252,255,' + (0.98 * pulse) + ')');
+    star.addColorStop(0.45, 'rgba(178,218,255,' + (0.92 * pulse) + ')');
+    star.addColorStop(1, 'rgba(72,140,225,' + (0.58 * pulse) + ')');
     ctx.fillStyle = star;
     ctx.beginPath();
     for (var i = 0; i < 10; i++){
